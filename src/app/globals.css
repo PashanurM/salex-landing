@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --background: #e1dce6;
+  --foreground: #171717;
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-open-sans: "Open Sans", sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-open-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-montserrat: var(--font-montserrat);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-open-sans), Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  overflow-y: auto;
+}
+
+/* Dark mode styles (using dark: selector) */
+.dark body {
+  background: linear-gradient(135deg, #000000, #380b88, #3d246a);
+  transition: background 0.5s ease, color 0.5s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);
+}
+
+.montserrat {
+  font-family: var(--font-montserrat);
+}
+
+.openSans {
+  font-family: var(--font-open-sans);
+}
+
+.my-container {
+  width: 100%;
+  max-width: 96%;
+  margin: 0 auto;
+}
+
+.nav-bg {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Nav link hover fix - prevents layout shift */
+.nav-link {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-link::before {
+  content: attr(data-text);
+  font-weight: bold;
+  visibility: hidden;
+  display: block;
+  height: 0;
+  overflow: hidden;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  font-weight: bold;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  overflow-y: auto;
+  height: 100%;
+}
